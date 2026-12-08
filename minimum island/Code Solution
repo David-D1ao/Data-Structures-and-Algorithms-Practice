@@ -1,0 +1,24 @@
+def explore(grid, r, c, visited):
+  if(r<0 or r>=len(grid) or c<0 or c>=len(grid[0])):
+    return -1
+  if(grid[r][c]=='W'):
+    return -1
+  if((r,c) in visited):
+    return -1
+  visited.add((r,c))
+  size=1
+  size+=max(explore(grid,r-1,c,visited),0)
+  size+=max(explore(grid,r+1,c,visited),0)
+  size+=max(explore(grid,r,c-1,visited),0)
+  size+=max(explore(grid,r,c+1,visited),0)
+  return size
+
+def minimum_island(grid):
+  visited=set()
+  smallest=0
+  for i in range(len(grid)):
+    for j in range(len(grid[0])):
+      size=explore(grid, i, j, visited)
+      if((size<smallest or smallest==0) and size!=-1):
+        smallest=size
+  return smallest
