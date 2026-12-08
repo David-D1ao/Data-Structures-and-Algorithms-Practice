@@ -1,0 +1,21 @@
+from collections import deque
+def shortest_path(edges, node_A, node_B):
+  graph={}
+  visited=set(node_A)
+  for (a,b) in edges:
+    if a not in graph:
+      graph[a]=[]
+    if b not in graph:
+      graph[b]=[]
+    graph[a].append(b)
+    graph[b].append(a)
+  queue=deque([(node_A,0)])
+  while queue:
+    current,distance=queue.popleft()
+    if(current==node_B):
+      return distance
+    for neighbour in graph[current]:
+      if(neighbour not in visited):
+        visited.add(neighbour)
+        queue.append((neighbour,distance+1))
+  return -1
