@@ -1,0 +1,21 @@
+def has_cycle(graph):
+  visiting=set()
+  visited=set()
+  for node in graph:
+    if(traverse(node,graph,visited,visiting)):
+      return True
+  return False
+  
+def traverse(node, graph,visited,visiting):
+  if node in visited:
+    return False
+  if node in visiting:
+    return True
+  visiting.add(node)
+  
+  for neighbour in graph[node]:
+    if(traverse(neighbour,graph,visited,visiting)):
+      return True
+  visiting.remove(node)
+  visited.add(node)
+  return False
