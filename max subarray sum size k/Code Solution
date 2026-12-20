@@ -1,0 +1,10 @@
+def max_subarray_sum_size_k(nums, k):
+  current=sum(nums[0:k])
+  largest=current
+  for i in range (len(nums)-k):
+    current-=nums[i]
+    current+=nums[i+k]
+    if current>largest or largest==0:
+      largest=current
+
+  return largest
