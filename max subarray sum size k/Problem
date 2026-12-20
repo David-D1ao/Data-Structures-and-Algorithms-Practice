@@ -1,0 +1,7 @@
+Write a function that takes in a list of numbers and a size k as arguments. The function should return the maximum sum
+of subarrays that contain exactly k elements.
+
+You can assume that k is less than or equal to the length of the input list.
+
+max_subarray_sum_size_k([4, 2, 1, -9, 8, 4, 3], 3) # -> 15
+# [8,4,3] is the subarray of size 3 with the maximal sum
