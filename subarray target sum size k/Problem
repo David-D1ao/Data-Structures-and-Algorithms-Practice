@@ -1,0 +1,9 @@
+def subarray_target_sum_size_k(nums, target, k):
+  current=sum(nums[:k])
+  count=1 if current==target else 0
+  for i in range(len(nums)-k):
+    current-=nums[i]
+    current+=nums[i+k]
+    if current==target:
+      count+=1
+  return count
