@@ -1,0 +1,10 @@
+def has_substring_anagram(s, anagram):
+  current=set(s[:len(anagram)])
+  if current==set(anagram):
+    return True
+  for i in range (len(s)-len(anagram)):
+    current.remove(s[i])
+    current.add(s[i+len(anagram)])
+    if current==set(anagram):
+      return True
+  return False
