@@ -1,0 +1,11 @@
+from collections import Counter
+def count_substring_anagrams(s, anagram):
+  current=Counter(s[:len(anagram)]
+  target=Counter(anagram)
+  count=1 if current==target else 0
+  for i in range(len(s)-len(anagram)):
+    current[s[i]]-=1
+    current[s[i+len(anagram)]]+=1
+    if current==target:
+      count+=1
+  return count
